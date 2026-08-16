@@ -27,61 +27,53 @@ const portfolioData = {
 
   certifications: [
     {
-      name: "GIT AND GITHUB: SHARING AND COLLABORATING ON PROJECTS",
+      name: "Django: templates and best practices",
       issuer: "Alura",
-      date: "19 May 2026",
+      date: "07/08/2026",
       duration: "8h",
-      link: "https://drive.google.com/file/d/1qnD877UOMZAoENQkpGMUIpXYHluP8IGw/view?usp=drive_link"
+      link: "https://drive.google.com/file/d/1Oe63GlDUCqHlFXxKnx2ZA0cf7AJKoh3s/view?usp=drive_link"
     },
     {
-      name: "PROGRAMMING LOGIC: DIVE INTO PROGRAMMING WITH JAVASCRIPT",
+      name: "Flask: developing APIs and web applications with MongoDB",
       issuer: "Alura",
-      date: "1 May 2026",
-      duration: "6h",
-      link: "https://drive.google.com/file/d/1Ux6YbhWGWN84B2i7JXomy5FRw7XLC-v-/view?usp=drive_link"
+      date: "31/07/2026",
+      duration: "12h",
+      link: "https://drive.google.com/file/d/1oU_gYNu3lodF2kp4QkXMWhjyuGoeDXXl/view?usp=drive_link"
     },
     {
-      name: "COMPUTATIONAL THINKING: FUNDAMENTALS OF COMPUTING AND PROGRAMMING LOGIC",
+      name: "Python: Data Persistence with Files, Databases, and REST APIs",
       issuer: "Alura",
-      date: "17 May 2026",
-      duration: "8h",
-      link: "https://drive.google.com/file/d/1UsdBtLmRbAxWbrCDFE6jCk6bOvUw5IQJ/view?usp=drive_link"
+      date: "30/06/2026",
+      duration: "14h",
+      link: "https://drive.google.com/file/d/1Zm26ra1_k7a3CUOUFvBZhSsdNPA7616_/view?usp=drive_link"
     },
     {
-      name: "PYTHON FOR DATA: GETTING STARTED",
+      name: "Praticando Python: Strings e Regex",
       issuer: "Alura",
-      date: "3 May 2026",
-      duration: "10h",
-      link: "https://drive.google.com/file/d/1XZ1efcQaYZ-9TYNNOgvIjee7A-rPamKX/view?usp=drive_link"
+      date: "01/07/2026",
+      duration: "4h",
+      link: "https://drive.google.com/file/d/1IWcxLlN5hwqHMaPLySjwnRLTuMjN7JTT/view?usp=drive_link"
     },
     {
-      name: "PYTHON: APPLYING OBJECT ORIENTATION",
+      name: "Networks and Protocols: Fundamentals of Web",
       issuer: "Alura",
-      date: "8 May 2026",
-      duration: "6h",
-      link: "https://drive.google.com/file/d/1LE8KF67YNXRUCKHYpjrCiKkD40TL9Boj/view?usp=drive_link"
+      date: "24/05/2026",
+      duration: "20h",
+      link: "https://drive.google.com/file/d/1GUUHzsaipVI41egv_zrRJTNMGJci0iug/view?usp=drive_link"
     },
     {
-      name: "PYTHON: ADVANCING OBJECT ORIENTATION AND CONSUMING API",
+      name: "Practicing Python: lists and tuples",
       issuer: "Alura",
-      date: "16 May 2026",
-      duration: "8h",
-      link: "https://drive.google.com/file/d/1fEABwUEX0ft50iDnJq4VZ_B_JpaRTToi/view?usp=drive_link"
+      date: "20/05/2026",
+      duration: "4h",
+      link: "https://drive.google.com/file/d/1Lpg2POpkvkGDpzqaeQgdp7qkuJsmK613/view?usp=drive_link"
     },
     {
-      name: "PYTHON: CREATING YOUR FIRST APPLICATION",
+      name: "Practicing Python: working with projects",
       issuer: "Alura",
-      date: "8 May 2026",
-      duration: "8h",
-      link: "https://drive.google.com/file/d/1DO9xGlJf2ZlidAPUrwjoct6hu4zl9OBR/view?usp=drive_link"
-    },
-    {
-      name: "Object-Oriented Java Training (In Progress)",
-      issuer: "Alura",
-      date: "Started: Jan 2024",
-      duration: "—",
-      link: null,
-      inProgress: true
+      date: "20/05/2026",
+      duration: "4h",
+      link: "https://drive.google.com/file/d/1akuEO1q7ykO7o82sSIBqBVZSRQEMmChl/view?usp=drive_link"
     }
   ],
 
@@ -109,19 +101,74 @@ const portfolioData = {
       demo: "https://693303de9520bf00c3f5631f--golden-kitten-1d99c8.netlify.app"
     },
     {
-      id: "automation-scripts",
-      name: "Automation_Scripts",
-      emoji: "🐍",
-      type: "Python",
-      tagColor: "#3776AB",
-      subtitle: "Coming Soon",
+      id: "stylesync-api",
+      name: "StyleSync API",
+      emoji: "🛍️",
+      type: "Back-end",
+      tagColor: "#00ADB5",
+      subtitle: "RESTful API with Flask, MongoDB & JWT Authentication",
       stack: [
-        { label: "Python", color: "#3776AB" }
+        { label: "Python", color: "#3776AB" },
+        { label: "Flask", color: "#d17878", textColor: "#050505" },
+        { label: "MongoDB", color: "#47A248" },
+        { label: "JWT", color: "#D63AFF" }
       ],
-      about: "Coming soon.",
-      features: [],
-      challenge: "",
-      github: null,
+      about: "A RESTful API built with Flask and MongoDB, designed with a focus on organization, modularity, security and scalability. Implements the Application Factory pattern, JWT-based authentication, and automated testing.",
+      features: [
+        "<strong>Application Factory Pattern:</strong> Modular structure via create_app(), enabling multiple environments and easier testing.",
+        "<strong>JWT Authentication:</strong> Custom @token_required decorator protecting private routes, with handling for expired, invalid and malformed tokens.",
+        "<strong>In-Memory CSV Processing:</strong> Imports and processes CSV files directly in memory, reducing unnecessary disk I/O.",
+        "<strong>Automated Testing:</strong> Test suite built with Pytest covering utility functions and business rules."
+      ],
+      challenge: "Structuring the API around the Application Factory pattern to keep the codebase modular and testable was the core architectural decision. Combined with environment variables for sensitive configs (via python-dotenv), this made the project scalable and safe to deploy without exposing credentials.",
+      github: "https://github.com/Isaac-Soares/stylesync-api",
+      demo: "https://stylesync-api-vytq.onrender.com"
+    },
+    {
+      id: "school-management-api",
+      name: "School Management API",
+      emoji: "🎓",
+      type: "Back-end",
+      tagColor: "#f89820",
+      subtitle: "Student & Profile Management REST API",
+      stack: [
+        { label: "Python", color: "#3776AB" },
+        { label: "FastAPI", color: "#009688" },
+        { label: "PostgreSQL", color: "#336791" },
+        { label: "SQLAlchemy", color: "#D71F00" }
+      ],
+      about: "A RESTful API built with FastAPI and PostgreSQL for managing students and their profiles. Demonstrates a robust architecture with ORM-based data handling and a One-to-One relationship between tables.",
+      features: [
+        "<strong>One-to-One Relationship:</strong> Each Student entity is linked to a single Profile (age and address) via SQLAlchemy ORM.",
+        "<strong>Optimized Queries:</strong> Profile data loaded efficiently using joinedload to avoid N+1 query issues.",
+        "<strong>Data Validation:</strong> Request/response schemas validated with Pydantic.",
+        "<strong>Auto-generated Docs:</strong> Interactive API documentation via Swagger UI and ReDoc."
+      ],
+      challenge: "Designing the One-to-One relationship between Student and Profile while keeping queries performant required careful use of SQLAlchemy's joinedload strategy — avoiding extra round trips to the database while keeping the ORM layer clean and readable.",
+      github: "https://github.com/Isaac-Soares/school-management-api",
+      demo: null
+    },
+    {
+      id: "sabor-express",
+      name: "Sabor Express — API & Data Pipeline",
+      emoji: "🍔",
+      type: "Back-end",
+      tagColor: "#e63946",
+      subtitle: "ETL Pipeline + FastAPI Data Delivery",
+      stack: [
+        { label: "Python", color: "#3776AB" },
+        { label: "FastAPI", color: "#009688" },
+        { label: "Uvicorn", color: "#2E8B57" },
+        { label: "REST", color: "#6c757d" }
+      ],
+      about: "A backend application split into two main fronts: a data extraction and processing pipeline (ETL) and a RESTful API built with FastAPI to serve the processed data.",
+      features: [
+        "<strong>ETL Pipeline:</strong> Fetches data from an external HTTP endpoint, converts JSON into native Python structures and processes it into categorized files per restaurant.",
+        "<strong>Dynamic Filtering:</strong> The /api/restaurantes/ endpoint supports query parameters for searching restaurants and specific menus.",
+        "<strong>Interactive Docs:</strong> Auto-generated Swagger UI for testing and exploring endpoints."
+      ],
+      challenge: "The main challenge was decoupling the data extraction step (ETL) from the API layer, so the pipeline could run independently and generate structured JSON files that the API simply serves — keeping ingestion and delivery concerns separate.",
+      github: "https://github.com/Isaac-Soares/fastapi-sabor-express",
       demo: null
     }
   ]

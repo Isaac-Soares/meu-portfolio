@@ -594,7 +594,7 @@
         
         <div class="section-content" style="margin-top: 12px;">
           <div class="project-stack">
-            ${p.stack.map(s => `<span class="stack-badge" style="background:${s.color}">${s.label}</span>`).join('')}
+           ${p.stack.map(s => `<span class="stack-badge" style="background:${s.color}; color:${s.textColor || '#000'}">${s.label}</span>`).join('')}
           </div>
           
           <p class="project-desc">${p.about}</p>
