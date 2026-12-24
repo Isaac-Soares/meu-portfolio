@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <script>
+  if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+    window.location.replace('mobile.html');
+  }
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IsaacOS</title>
+  <link rel="icon" type="image/png" href="assets/icons/isaac.exe.png">
+
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/monitor.css?v=2">
+  <link rel="stylesheet" href="css/desktop.css?v=2">
+</head>
+<body>
+
+  <canvas id="canvas"></canvas>
+
+  <div class="indicador-clique pixel-art">]
+    <div class="balao-pixel"><span class="texto-pixel">CLICK HERE</span></div>
+    <div class="seta-pixel"></div>
+  </div>
+
+  <div id="desktop-screen">
+    <div class="monitor-container">
+      <div class="monitor">
+        <div class="screen">
+          <div class="desktop">
+            
+            <div class="topbar">
+              <button id="close-desktop">✕</button>
+            </div>
+
+            <div class="desktop-content">
+              
+              <div class="desktop-grid">
+                <div class="app-icon" data-app="about">
+                  <div class="icon-box-pixel">
+                    <img src="assets/icons/about.png" alt="Sobre Mim" class="pixel-icon-img">
+                  </div>
+                  <p>About_ME.txt</p>
+                </div>
+
+                <div class="app-icon" data-app="projects">
+                  <div class="icon-box-pixel">
+                    <img src="assets/icons/projects.png" alt="Projects" class="pixel-icon-img">
+                  </div>
+                  <p>Projects</p>
+                </div>
+
+                <div class="app-icon" data-app="minecraft">
+                  <div class="icon-box-pixel">
+                    <img src="assets/icons/minecraft.png" alt="Minecraft" class="pixel-icon-img">
+                  </div>
+                  <p>Minecraft</p>
+                </div>
+
+                <div class="app-icon" data-app="vscode">
+                  <div class="icon-box-pixel">
+                    <img src="assets/icons/vscode.webp" alt="VsCode" class="pixel-icon-img">
+                  </div>
+                  <p>VS Code</p>
+                </div>
+
+                <a href="https://github.com/Isaac-Soares" target="_blank" class="app-icon">
+                  <div class="icon-box-pixel">
+                    <img src="assets/icons/github.png" alt="GitHub" class="pixel-icon-img">
+                  </div>
+                  <p>My GitHub</p>
+                </a>
+              </div>
+
+              <div id="win-about" class="window-pixel">
+                <div class="window-header">
+                  <span>About_Me.txt</span>
+                  <button class="close-window">✕</button>
+                </div>
+                <div class="window-body custom-scroll">
+                  
+                  <div class="profile-layout">
+                    
+                    <div class="profile-sidebar">
+                      <div class="photo-container">
+                        <img src="assets/icons/I.jpeg" alt="Isaac Real" class="img-bottom">
+                        <img src="assets/icons/I_2D.jpeg" alt="Isaac 2D" class="img-top">
+                      </div>
+
+                      <div class="main-stats">
+                        <h2>Isaac Soares</h2>
+                        <span class="tag-dev">Full Stack Developer</span>
+                        <div class="quick-info">
+                          <p><span>AGE:</span> 19y</p>
+                          <p><span>LOC:</span> Brazil 🇧🇷</p>
+                          <p><span>UNI:</span> CEUB (Comp. Science)</p>
+                        </div>
+                      </div>
+
+                      <div style="text-align: left; padding-left: 20px; margin-top: 25px;">
+                        <p style="color: #4af626; font-family: 'VT323', monospace; font-size: 1.2rem; margin: 0 0 10px 0; border-bottom: 1px dashed #333; padding-bottom: 5px;">> CONTACT_ME</p>
+                        
+                        <div class="contact-links">
+                          <a href="mailto:isaacfariasoares@gmail.com" class="link-item">📧 Email</a>
+                          <a href="https://www.linkedin.com/in/isaac-faria-soares/?trk=public-profile-join-page" target="_blank" class="link-item">💼 LinkedIn</a>
+                          <a href="https://github.com/Isaac-Soares" target="_blank" class="link-item">📂 GitHub</a>
+                          <a href="https://youtube.com/@s1fhs?si=G-rhwa64WC622evd" target="_blank" class="link-item">🎥 YouTube</a>
+                        </div>
+                      </div>
+                      
+                      <div class="sidebar-action" style="margin-top: 25px;">
+                        <a href="#about-top" class="back-to-top-btn" style="display: block; width: 100%; box-sizing: border-box; text-align: center;">▲ BACK_TO_TOP</a>
+                      </div>
+                    </div>
+
+                    <div class="profile-main">
+                      <div id="about-top"></div>
+                      
+                      <section class="bio-section">
+                        <h3 class="section-title">> WHO_AM_I</h3>
+                        <p>
+                          Hello! I am a Computer Science student at <strong>CEUB</strong>, deeply passionate about software engineering and technology. 
+                          My goal is to become a high-performance <strong>Full Stack Developer</strong>. I thrive on solving complex logical problems and building applications from the ground up, ensuring both efficient back-end architecture and intuitive front-end user experiences.
+                        </p>
+                      </section>
+
+                      <section class="skills-section">
+                        <h3 class="section-title">> TECH_STACK & SKILLS</h3>
+                        
+                        <div class="skill-category">
+                          <p class="category-title">Languages & Frameworks:</p>
+                          <div class="badge-grid">
+                            <span class="badge html">HTML5</span>
+                            <span class="badge css">CSS3</span>
+                            <span class="badge js">JavaScript</span>
+                            <span class="badge python">Python</span>
+                            <span class="badge java">Java</span>
+                          </div>
+                        </div>
+
+                        <div class="skill-category">
+                          <p class="category-title">Tools & Environment:</p>
+                          <div class="badge-grid">
+                            <span class="badge git">Git</span>
+                            <span class="badge github">GitHub</span>
+                            <span class="badge vscode">VS Code</span>
+                            <span class="badge netlify">Netlify</span>
+                          </div>
+                        </div>
+
+                        <div class="skill-category">
+                          <p class="category-title">Soft Skills & Extras:</p>
+                          <ul class="soft-skills-list">
+                            <li>Advanced Video Editing & Content Creation (YouTube)</li>
+                            <li>Agile Learning & Strong Problem-Solving Logic</li>
+                            <li>Time Management & Project Organization</li>
+                            <li>Languages: Native Portuguese, Advanced English & Spanish</li>
+                          </ul>
+                        </div>
+                      </section>
+
+                      <section class="certifications-section">
+                        <details class="retro-accordion">
+                          
+                          <summary class="section-title">
+                            <span>> CERTIFICATIONS & COURSES</span>
+                            <span class="toggle-hint"></span>
+                          </summary>
+                          
+                          <!-- 🔥 DINÂMICO: injetado via render-desktop.js a partir de portfolioData.certifications -->
+                          <div class="cert-list" id="cert-list-container" style="margin-top: 15px;">
+                          </div>
+                          
+                        </details>
+                      </section>
+
+
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <div id="win-projects" class="window-pixel">
+                <div class="window-header">
+                  <span>📂 File Explorer - C:/Projects</span>
+                  <button class="close-window">✕</button>
+                </div>
+                <div class="window-body" style="background: #1a1a1a; padding: 12px;">
+                  
+                  <!-- 🔥 DINÂMICO: injetado via render-desktop.js a partir de portfolioData.projects -->
+                  <div class="project-list-container" id="project-list-container">
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- 🔥 DINÂMICO: template esqueleto, populado via render-desktop.js ao clicar em um projeto -->
+              <div id="win-detalhes-projeto" class="window-pixel detail-window">
+                <div class="window-header">
+                  <span id="detail-header-title">ℹ️ Properties</span>
+                  <button class="close-window" id="close-details">✕</button>
+                </div>
+                <div class="window-body" style="background: #1e1e1e; color: #fff; padding: 15px; font-family: sans-serif; overflow-y: auto;">
+                  
+                  <div class="project-details-layout">
+                    <div class="project-info-sidebar">
+                      <div class="project-avatar-pixel" id="detail-emoji"></div>
+                      <h2 class="pixel-font-title" id="detail-name"></h2>
+                      <p class="project-subtitle" id="detail-subtitle"></p>
+
+                      <div class="tech-stack-badges" id="detail-stack"></div>
+
+                      <div class="project-action-buttons" id="detail-buttons"></div>
+                    </div>
+                    
+                    <div class="project-main-description">
+                      <h3>📋 About the Project</h3>
+                      <p id="detail-about"></p>
+                      
+                      <h3 id="detail-features-title" style="display:none;">⚙️ Key Features</h3>
+                      <ul id="detail-features"></ul>
+
+                      <h3 id="detail-challenge-title" style="display:none;">🧠 Technical Challenge</h3>
+                      <p id="detail-challenge" style="display:none;"><em></em></p>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <div id="win-minecraft" class="window-pixel">
+                <div class="window-header">
+                  <span>Minecraft Classic 1.8.8</span>
+                  <button class="close-window">✕</button>
+                </div>
+                <div class="window-body" style="padding: 0; height: 450px; background: #000;">
+                  <iframe src="minecraft.html" frameborder="0" class="app-iframe" style="width: 100%; height: 100%; display: block;" allow="fullscreen; keyboard; gamepad" sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock"></iframe>
+                </div>
+              </div>
+
+              <div id="win-vscode" class="window-pixel">
+                <div class="window-header">
+                  <span>Visual Studio Code - main.py</span>
+                  <button class="close-window">✕</button>
+                </div>
+                <div class="window-body" style="padding: 0; height: 450px; background: #1e1e1e;">
+                  <iframe src="vscode.html" frameborder="0" class="app-iframe" style="width: 100%; height: 100%; display: block;" allow="fullscreen; keyboard"></iframe>
+                </div>
+              </div>
+
+            </div> </div> </div> <div class="monitor-bottom"></div>
+      </div> </div> </div>
+
+  <!-- 🔥 ORDEM IMPORTA: data.js primeiro, depois render-desktop.js, depois main.js -->
+  <script src="js/data.js"></script>
+  <script src="js/render-desktop.js"></script>
+  <script type="module" src="js/main.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const appIcons = document.querySelectorAll('.desktop-grid .app-icon[data-app]');
+      const closeButtons = document.querySelectorAll('.window-pixel .close-window');
+      
+      const btnCloseDesktop = document.getElementById('close-desktop');
+      const desktopScreen = document.getElementById('desktop-screen');
+      const indicador = document.querySelector('.indicador-clique.pixel-art');
+
+      function fecharTodasJanelas() {
+        document.querySelectorAll('.window-pixel').forEach(win => {
+          win.classList.remove('open');
+        });
+      }
+
+      appIcons.forEach(icon => {
+        icon.addEventListener('click', (e) => {
+          e.preventDefault();
+          const appId = icon.getAttribute('data-app');
+          const windowToOpen = document.getElementById(`win-${appId}`);
+          
+          if (windowToOpen) {
+            fecharTodasJanelas();
+            windowToOpen.classList.add('open');
+
+            const iframeDentroDaJanela = windowToOpen.querySelector('iframe');
+            if (iframeDentroDaJanela) {
+              setTimeout(() => {
+                iframeDentroDaJanela.focus();
+                if(iframeDentroDaJanela.contentWindow) {
+                  iframeDentroDaJanela.contentWindow.focus();
+                }
+              }, 100);
+            }
+          }
+        });
+      });
+
+      closeButtons.forEach(button => {
+        // O botão close-details tem sua própria lógica dentro de render-desktop.js
+        // (precisa voltar para a janela de lista de projetos, não só fechar)
+        if (button.id === 'close-details') return;
+
+        button.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const windowToClose = button.closest('.window-pixel');
+          if (windowToClose) {
+            windowToClose.classList.remove('open');
+            window.focus(); 
+          }
+        });
+      });
+
+      if (btnCloseDesktop && desktopScreen) {
+        btnCloseDesktop.addEventListener('click', (e) => {
+          e.stopPropagation();
+          fecharTodasJanelas(); 
+          desktopScreen.classList.remove('active'); 
+          window.focus(); 
+          
+          if (indicador) {
+            indicador.style.opacity = "1";
+            indicador.style.visibility = "visible";
+          }
+        });
+      }
+
+      // Observação: os listeners de clique nos itens de projeto (.project-list-item)
+      // e o botão #close-details agora são controlados dinamicamente em js/render-desktop.js,
+      // já que os itens são gerados via JS a partir de portfolioData.projects.
+    });
+  </script>
+</body>
+</html>
