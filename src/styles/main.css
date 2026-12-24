@@ -1,0 +1,814 @@
+/* IsaacOS 3D — camada de interface sobre o mundo 3D */
+:root {
+  --green: #4af626;
+  --green-soft: rgba(74, 246, 38, 0.16);
+  --green-line: rgba(74, 246, 38, 0.32);
+  --ink: #e6f2e2;
+  --ink-dim: #93a59a;
+  --bg: #06080c;
+  --panel: rgba(8, 12, 11, 0.78);
+  --font-pixel: 'VT323', ui-monospace, monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.05em 0.4em;
+  border: 1px solid var(--green-line);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+#world {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+
+#world:active {
+  cursor: grabbing;
+}
+
+#ui {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#ui > * {
+  pointer-events: auto;
+}
+
+/* ---------- boot ---------- */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: #030405;
+  padding: 24px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.boot__inner {
+  width: min(640px, 100%);
+  min-width: 0;
+  justify-self: center;
+  font-family: var(--font-pixel);
+  font-size: clamp(16px, 4.6vw, 26px);
+  color: var(--green);
+  text-shadow: 0 0 8px rgba(74, 246, 38, 0.35);
+}
+
+.boot__log {
+  margin: 0 0 12px;
+  font: inherit;
+  white-space: pre-wrap;
+  min-height: 7.5em;
+}
+
+.boot__bar {
+  margin: 0 0 28px;
+  white-space: pre;
+  overflow: hidden;
+}
+
+.boot__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.boot__btn {
+  font-family: var(--font-pixel);
+  font-size: 1em;
+  padding: 10px 18px;
+  min-height: 44px;
+  background: transparent;
+  color: var(--green);
+  border: 1px solid var(--green-line);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.boot__btn:hover {
+  background: var(--green-soft);
+  border-color: var(--green);
+}
+
+.boot__btn--primary {
+  background: var(--green);
+  color: #031003;
+  border-color: var(--green);
+  text-shadow: none;
+}
+
+.boot__btn--primary:hover {
+  background: #6dff4f;
+}
+
+.boot__hint {
+  margin: 20px 0 0;
+  color: var(--ink-dim);
+  font-size: 0.8em;
+  text-shadow: none;
+}
+
+/* ---------- prompt de interação ---------- */
+.prompt-anchor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  will-change: transform;
+  pointer-events: none !important;
+}
+
+.prompt {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  border: 1px solid var(--green-line);
+  border-radius: 999px;
+  background: var(--panel);
+  backdrop-filter: blur(6px);
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.prompt__key {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+}
+
+.prompt__key svg {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+
+.prompt__track,
+.prompt__ring {
+  fill: none;
+  stroke-width: 2.5;
+}
+
+.prompt__track {
+  stroke: rgba(255, 255, 255, 0.14);
+}
+
+.prompt__ring {
+  stroke: var(--green);
+  stroke-linecap: round;
+}
+
+.prompt__key kbd {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.prompt__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.prompt__verb {
+  font-size: 11px;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.prompt__label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---------- HUD ---------- */
+.hud {
+  position: fixed;
+  inset: auto 16px 16px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  pointer-events: none !important;
+}
+
+.hud > * {
+  pointer-events: auto;
+}
+
+.hud__hint {
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--ink-dim);
+  background: var(--panel);
+  border-radius: 8px;
+  backdrop-filter: blur(6px);
+}
+
+.hud__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.hud__btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 12px;
+  background: var(--panel);
+  border: 1px solid var(--green-line);
+  border-radius: 8px;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+.hud__btn:hover {
+  border-color: var(--green);
+  background: rgba(14, 28, 14, 0.85);
+}
+
+/* ---------- toque ---------- */
+.touch-controls {
+  position: fixed;
+  inset: auto 0 0 0;
+  height: 0;
+}
+
+.joystick {
+  position: fixed;
+  left: max(20px, env(safe-area-inset-left));
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 1px solid var(--green-line);
+  background: rgba(8, 12, 11, 0.45);
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+
+.joystick__knob {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  border: 1px solid var(--green);
+}
+
+.touch-btn {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: calc(100px + env(safe-area-inset-bottom));
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px solid var(--green);
+  background: rgba(8, 12, 11, 0.55);
+  color: var(--green);
+  font-weight: 600;
+  font-size: 20px;
+  touch-action: none;
+}
+
+.touch-btn.is-pressed {
+  background: var(--green-soft);
+}
+
+@media (pointer: coarse) {
+  .hud {
+    inset: max(12px, env(safe-area-inset-top)) 12px auto 12px;
+    align-items: flex-start;
+  }
+  .hud__hint {
+    display: none;
+  }
+
+}
+
+/* ---------- tela CRT (transição) ---------- */
+/* O PC iniciando, por cima da tela do monitor 3D. 1em = 1/50 da largura da tela. */
+.crt {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none !important;
+  font-family: var(--font-pixel);
+  line-height: 1.25;
+  color: var(--green);
+  text-shadow: 0 0 0.5em rgba(74, 246, 38, 0.65);
+  background: radial-gradient(ellipse at center, #0b2208 0%, #030a03 70%, #010401 100%);
+  box-shadow: 0 0 60px 12px rgba(74, 246, 38, 0.45);
+}
+
+.crt > * {
+  position: absolute;
+  inset: 0;
+}
+
+/* linhas de varredura */
+.crt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px);
+}
+
+.crt__log {
+  padding: 1.6em 2em;
+  font-size: 1.7em;
+}
+
+.crt__log p {
+  margin: 0;
+}
+
+.crt__splash {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+}
+
+.crt__splash strong {
+  font-size: 9em;
+  font-weight: 400;
+  line-height: 0.9;
+  text-shadow: 0 0 0.12em rgba(74, 246, 38, 0.9), 0 0 0.5em rgba(74, 246, 38, 0.5);
+}
+
+.crt__splash em {
+  font-size: 1.6em;
+  font-style: normal;
+}
+
+.crt__bar {
+  width: 22em;
+  height: 1.3em;
+  padding: 0.2em;
+  border: 1px solid var(--green);
+  box-shadow: 0 0 1em rgba(74, 246, 38, 0.4);
+}
+
+.crt__bar i {
+  display: block;
+  height: 100%;
+  background: var(--green);
+  transform-origin: 0 50%;
+}
+
+.crt__flash {
+  background: radial-gradient(ellipse at center, #eaffdf 0%, #8dff6c 45%, #1d6b12 100%);
+}
+
+/* ---------- debug ---------- */
+.debug {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 60;
+  width: 280px;
+  padding: 10px 12px;
+  font-size: 11px;
+  background: rgba(0, 0, 0, 0.82);
+  border: 1px solid var(--green-line);
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+}
+
+.debug[hidden] {
+  display: none;
+}
+
+.debug__stats {
+  margin: 0;
+  color: var(--green);
+  font: inherit;
+}
+
+.debug label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.debug input,
+.debug select {
+  width: 84px;
+  font: inherit;
+  color: var(--ink);
+  background: #0c1110;
+  border: 1px solid var(--green-line);
+  border-radius: 4px;
+  padding: 2px 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- apontar e clicar ---------- */
+.tip {
+  position: fixed;
+  left: 0;
+  top: 0;
+  display: grid;
+  gap: 2px;
+  padding: 7px 11px;
+  font-size: 12px;
+  background: var(--panel);
+  border: 1px solid var(--green-line);
+  border-radius: 8px;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.tip strong {
+  color: var(--green);
+  font-family: var(--font-pixel);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.tip span {
+  color: var(--ink-dim);
+}
+
+.hotspots {
+  position: fixed;
+  inset: 0;
+  pointer-events: none !important;
+}
+
+.hotspot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: opacity 300ms var(--ease-out);
+}
+
+.hotspot::before,
+.hotspot::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+}
+
+.hotspot::after {
+  inset: 4px;
+  background: transparent;
+  border: 1.5px solid var(--green);
+  box-shadow: none;
+  animation: hotspot-pulse 2.2s var(--ease-out) infinite;
+}
+
+@keyframes hotspot-pulse {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.objects {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  pointer-events: none !important;
+}
+
+.objects button {
+  flex: none;
+  min-height: 32px;
+  padding: 4px 11px;
+  font-size: 12px;
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.objects button:hover,
+.objects button:focus-visible {
+  color: var(--green);
+  border-color: var(--green-line);
+}
+
+/* ---------- painel do objeto ---------- */
+.card {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  width: min(380px, calc(100vw - 48px));
+  max-height: min(72vh, 640px);
+  margin-top: max(-36vh, -320px);
+  overflow: auto;
+  padding: 22px 22px 20px;
+  background: rgba(7, 10, 10, 0.86);
+  border: 1px solid var(--green-line);
+  border-radius: 14px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  visibility: hidden;
+}
+
+.card__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  font-size: 22px;
+  line-height: 1;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--ink-dim);
+  cursor: pointer;
+}
+
+.card__close:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.card__kicker {
+  margin: 0 0 6px;
+  font-family: var(--font-pixel);
+  font-size: 18px;
+  color: var(--green);
+}
+
+.card__title {
+  margin: 0 0 12px;
+  font-size: 22px;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.card__body {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+}
+
+.card__body p {
+  margin: 0 0 12px;
+}
+
+.card__lead {
+  color: var(--ink);
+}
+
+.card__body a {
+  color: var(--ink);
+  text-decoration-color: var(--green-line);
+  text-underline-offset: 3px;
+}
+
+.card__body a:hover {
+  color: var(--green);
+}
+
+.card__tags,
+.card__list,
+.card__contacts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.card__tags li {
+  padding: 2px 9px;
+  font-size: 12px;
+  border: 1px solid var(--green-line);
+  border-radius: 999px;
+  color: var(--ink);
+}
+
+.card__list li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.card__list span {
+  font-size: 12px;
+}
+
+.card__links {
+  display: flex;
+  gap: 12px;
+}
+
+.card__contacts {
+  display: grid;
+  gap: 8px;
+}
+
+.card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.card__actions:empty {
+  display: none;
+}
+
+.card__btn {
+  min-height: 40px;
+  padding: 8px 14px;
+  font-size: 13px;
+  background: var(--green-soft);
+  border: 1px solid var(--green-line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.card__btn:hover {
+  border-color: var(--green);
+}
+
+@media (max-width: 700px) {
+  .card {
+    inset: auto 0 0 0;
+    top: auto;
+    width: 100%;
+    max-height: 58vh;
+    margin: 0;
+    border-radius: 16px 16px 0 0;
+    border-width: 1px 0 0;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  }
+
+  .hud__hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotspot::after {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* no toque, a lista de objetos vai para baixo (alcance do polegar) e o HUD fica em cima */
+@media (pointer: coarse) {
+  .objects {
+    top: auto;
+    bottom: max(16px, env(safe-area-inset-bottom));
+    left: 0;
+    right: 0;
+    padding: 0 12px;
+  }
+  .objects button {
+    min-height: 44px;
+    padding-inline: 14px;
+  }
+  /* área de toque maior; o ponto visível continua igual */
+  .hotspot {
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+  }
+  .hotspot::before {
+    inset: 15px;
+  }
+  .hotspot::after {
+    inset: 10px;
+  }
+}
+/* com um painel aberto, os atalhos de objetos saem do caminho */
+.has-card .objects,
+.has-card .hotspots {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* ---------- idioma (PT / EN) ---------- */
+.lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+}
+
+.lang span {
+  color: var(--ink-dim);
+  transition: color 160ms var(--ease-out);
+}
+
+.lang span.is-on {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.lang--boot {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  min-height: 40px;
+  padding: 6px 14px;
+  font-family: var(--font-pixel);
+  font-size: 22px;
+  background: transparent;
+  border: 1px solid var(--green-line);
+  border-radius: 6px;
+}
+
+.lang--boot:hover {
+  background: var(--green-soft);
+}

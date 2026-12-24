@@ -1,0 +1,24 @@
+{
+  "name": "isaacos-3d",
+  "private": true,
+  "version": "0.1.0",
+  "description": "IsaacOS 3D — portfólio de Isaac Soares como um quarto 3D explorável (versão remodelada).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "blockout": "node tools/blender/run-blockout.mjs",
+    "room:preview": "node tools/blender/run-room.mjs preview",
+    "room:bake": "node tools/blender/run-room.mjs bake",
+    "avatar": "node tools/blender/run-avatar.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "gsap": "^3.15.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1"
+  }
+}

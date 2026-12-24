@@ -1,165 +1,61 @@
-<div align="center">
+# IsaacOS 3D (v2 — em desenvolvimento)
 
-<img src="https://readme-typing-svg.demolab.com?font=VT323&size=32&pause=1000&color=4AF626&center=true&vCenter=true&width=600&lines=Hi%2C+I'm+Isaac+%F0%9F%91%8B;Computer+Science+%40+CEUB;Building+IsaacOS+from+scratch;Always+learning%2C+always+shipping." alt="Typing SVG" />
+Portfólio de Isaac Soares como um quarto 3D. O site 2D anterior está preservado em [`legacy/`](legacy/).
 
-[![Portfolio](https://img.shields.io/badge/🖥️_Live_Portfolio-4AF626?style=for-the-badge&logoColor=black)](https://isaac-soares.github.io/meu-portfolio/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/isaac-faria-soares/)
-[![GitHub](https://img.shields.io/badge/GitHub-000000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Isaac-Soares)
-[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:isaacfariasoares@gmail.com)
+## Rodar
 
-</div>
-
----
-
-## `> ABOUT_ME.txt`
-
-```yaml
-name:       Isaac Faria Soares
-role:       Full Stack Developer (in training)
-education:  Computer Science — CEUB, Brasília
-status:     Actively building & learning
-focus:      Clean architecture · Scalable code · Real-world projects
-languages:  Portuguese (native) · English (advanced) · Spanish (advanced)
+```powershell
+npm install
+npm run dev            # http://localhost:5173
+npm run room:preview   # renderiza prévias do quarto (Cycles) em tools/blender/previews
+npm run room:bake      # modela o quarto, faz o bake da luz (3 cores de LED) e exporta GLB + texturas
+npm run build          # gera dist/
 ```
 
-I'm a Computer Science student with a strong drive for software engineering. I don't just learn syntax — I build things. IsaacOS, my portfolio, is a full interactive retro OS experience with a dedicated data-driven mobile version, built entirely from scratch with vanilla HTML, CSS, and JavaScript.
+- `#debug` na URL (ou a tecla `` ` ``) abre o painel de desempenho.
+- **Como se usa:** clique (ou toque) nos objetos do quarto e o personagem vai até eles sozinho, desviando dos móveis. A câmera se aproxima e um painel conta a história do objeto. Clicar no chão também leva o personagem até lá.
+- Arrastar gira a câmera, e a roda ou a pinça dá zoom. `L` troca a cor do LED e `Esc` fecha o painel ou volta ao quarto. `WASD` + `Shift` também andam, como atalho.
+- O computador leva ao desktop IsaacOS (About_ME.txt, Projects, Minecraft).
 
-My goal is to become a high-performance Full Stack Developer — someone who understands both the architecture behind the system and the experience in front of the user.
-
----
-
-## `> TECH_STACK`
-
-<div align="center">
-
-**Languages**
-
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=java&logoColor=white)
-
-**Tools & Workflow**
-
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white)
-![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white)
-![Netlify](https://img.shields.io/badge/Netlify-00AD9F?style=flat-square&logo=netlify&logoColor=white)
-
-</div>
-
----
-
-## `> CURRENTLY_LEARNING`
-
-<div align="center">
-
-<img src="https://readme-typing-svg.demolab.com?font=Share+Tech+Mono&size=16&pause=1500&color=4AF626&center=true&vCenter=true&width=600&lines=📚+Object-Oriented+Java+%40+Alura;🐍+Advanced+Python+%7C+OOP+%26+APIs;🌐+Deepening+JavaScript+fundamentals;🔧+Git+%26+GitHub+best+practices;🏗️+Clean+architecture+patterns" alt="Currently Learning" />
-
-</div>
-
----
-
-## `> STATUS`
-
-<div align="center">
+## Estrutura
 
 ```
-╔══════════════════════════════════════════════════════╗
-║           ISAACOS :: DEVELOPER STATUS v1.0           ║
-╠══════════════════════════════════════════════════════╣
-║  ● SYSTEM        ONLINE                              ║
-║  ● AVAILABILITY  OPEN TO OPPORTUNITIES               ║
-║  ● CURRENT TASK  Building & Learning Daily           ║
-║  ● LOCATION      Brasília, Brazil 🇧🇷                 ║
-║  ● MOOD          git commit -m "another day another  ║
-║                  feature" 🚀                         ║
-╚══════════════════════════════════════════════════════╝
+src/
+  core/         EventBus, Input (tap/arraste/pinça/WASD), Sizes, Quality, motion
+  world/        Experience (orquestrador), Renderer, Environment, CameraRig (diorama + voos),
+                Physics (Rapier), Room (texturas baked), Player, NavGrid (A*), Interactables
+                (hover/clique), RoomActions (andar → enquadrar → painel), Screens (telas ao vivo)
+  ui/           Loader (boot), Hud, InfoCard, Debug
+  transitions/  RoomToOS (quarto ⇄ desktop)
+  os/           OS (desktop em DOM, sem dependência do 3D)
+  content/      data.js (fonte única) · room.js (o que cada objeto conta)
+tools/blender/  build_room.py + run-room.mjs (quarto atual) · build_avatar.py +
+                run-avatar.mjs (avatar) · build_blockout.py (blockout da Etapa 2)
+art/            isaac_room.blend (cena editável gerada pelo bake) · isaac_avatar.blend (avatar editável)
+public/models/  room.glb · isaac.glb (avatar) · RobotExpressive.glb (robô antigo, sem uso)
+public/textures/room/  <grupo>_<cor>.webp (4096 px) e _2k.webp (celular)
 ```
 
-</div>
+## Pipeline do quarto (Blender → web)
 
----
+1. `build_room.py` modela o quarto da ilustração original em escala real (1 unidade = 1 m), com materiais procedurais.
+2. No bake, cada grupo (`room`, `props`, `chair`) recebe uma UV de lightmap e a luz é calculada no Cycles (GPU), uma vez para cada cor de LED (roxo, azul e branco).
+3. O GLB sai sem imagens. O three.js aplica as texturas baked em `MeshBasicMaterial`, sem nenhuma luz em tempo real no quarto. Trocar a cor do LED é só trocar a textura.
 
-## `> PROJECTS`
+Convenção de nomes:
 
-### 🖥️ IsaacOS — Interactive Developer Portfolio
-> *The project you're looking at right now.*
+| Nome / propriedade | Uso |
+| --- | --- |
+| `WALL_<lado>`, `WALL_top` | paredes e teto: são recortados quando ficam entre a câmera e o quarto |
+| `FLOOR` | piso (limites da navegação) |
+| `COLX_*` | colisores invisíveis (física e navegação) |
+| `SCREEN_*` | telas ao vivo; o retângulo da principal é usado na transição para o desktop |
+| `chair_*` | cadeira, que desliza ao sentar |
+| `interact` | id do objeto clicável (os textos ficam em `src/content/room.js`) |
+| `wall` | parede a que o objeto está preso (some junto com ela) |
+| Empties `SPAWN`, `SEAT_chair`, `POI_computer`, `CAM_*`, `ANCHOR_<id>` | marcadores (`ANCHOR_` = onde o personagem para diante do objeto) |
 
-A retro-style Operating System portfolio built entirely with vanilla web technologies. No frameworks. No shortcuts.
+## Créditos
 
-```
-Architecture highlights:
-  ├── Canvas-based 2D room animation (requestAnimationFrame loop)
-  ├── Data-driven design — js/data.js feeds both desktop & mobile
-  ├── Responsive detection → auto-redirects to dedicated mobile.html
-  ├── Pixel-perfect retro UI with custom window management system
-  └── Cross-origin click detection mapped to original image coordinates
-```
-
-**Stack:** `HTML5` `CSS3` `JavaScript` `Canvas API`
-
-[![Live Demo](https://img.shields.io/badge/⚡_Live_Demo-4AF626?style=flat-square&logoColor=black)](https://isaac-soares.github.io/meu-portfolio/)
-[![Netlify](https://img.shields.io/badge/Netlify_Mirror-00AD9F?style=flat-square&logo=netlify&logoColor=white)](https://silly-eclair-f4a6bd.netlify.app)
-
----
----
-
-## `> CERTIFICATIONS`
-
-| Certificate | Issuer | Hours | Year |
-|---|---|---|---|
-| Git & GitHub: Sharing and Collaborating on Projects | Alura | 8h | 2026 |
-| Programming Logic: Dive into JavaScript | Alura | 6h | 2026 |
-| Computational Thinking: Fundamentals of Computing | Alura | 8h | 2026 |
-| Python for Data: Getting Started | Alura | 10h | 2026 |
-| Python: Applying Object Orientation | Alura | 6h | 2026 |
-| Python: Advancing OOP & Consuming APIs | Alura | 8h | 2026 |
-| Python: Creating Your First Application | Alura | 8h | 2026 |
-| Object-Oriented Java Training | Alura | — | 🔄 In Progress |
-
-📁 [View all certificates on Google Drive](https://drive.google.com/drive/folders/1f7KLv9IBHE57_gVmJqVlUCOg3X6yP9DH?usp=sharing)
-
----
-
-## `> GITHUB_STATS`
-
-<div align="center">
-
-<img height="160" src="https://github-readme-stats.vercel.app/api?username=Isaac-Soares&show_icons=true&bg_color=0a0a0a&text_color=cccccc&title_color=4af626&icon_color=4af626&hide_border=true&hide=contribs,prs,issues" />
-<img height="160" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Isaac-Soares&layout=compact&bg_color=0a0a0a&text_color=cccccc&title_color=4af626&hide_border=true" />
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Isaac-Soares&bg_color=0a0a0a&color=4af626&line=4af626&point=ffffff&area=true&hide_border=true" />
-
-</div>
-
----
-
-## `> SNAKE`
-
-<div align="center">
-
-> *My contributions, but make it a game 🐍*
-
-![Snake animation](https://raw.githubusercontent.com/Isaac-Soares/Isaac-Soares/output/github-contribution-grid-snake-dark.svg)
-
----
-
-## `> ARCHITECTURE_NOTE`
-
-> One decision I'm particularly proud of in IsaacOS: instead of fighting with iOS WebKit's scroll limitations inside nested `position: fixed` elements, I designed a **data-driven mobile redirect system**. The `js/data.js` file acts as a single source of truth — both the desktop OS and the dedicated `mobile.html` consume the same data. Add a certification once, it appears everywhere.
->
-> This is the kind of architectural thinking I bring to every project.
-
----
-
-<div align="center">
-
-```
-[ STATUS: ONLINE ] [ OPEN TO OPPORTUNITIES ] [ BUILDING DAILY ]
-```
-
-*Made with `</>` and a lot of `console.log()` — Isaac Soares, 2026*
-
-</div>
+- RobotExpressive, de Tomás Laulhé, modificado por Don McCurdy (CC0). Foi o personagem provisório; o site não o carrega mais.
+- Minecraft no desktop: Eaglercraft 1.8.8 (mesmo arquivo do IsaacOS 2D). Minecraft é marca da Mojang/Microsoft.
