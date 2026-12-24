@@ -56,6 +56,16 @@
   image-rendering: auto;
 }
 
+/* ícones pretos: contorno claro, para aparecerem sobre qualquer fundo */
+.os__icon img[src*='about'],
+.os__icon img[src*='github'] {
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px rgba(255, 255, 255, 0.8));
+}
+
+.win__bar img[src*='about'] {
+  filter: invert(1);
+}
+
 .os__icon:hover,
 .os__icon:focus-visible {
   background: rgba(74, 246, 38, 0.12);
