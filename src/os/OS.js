@@ -72,7 +72,9 @@ export class OS {
     root.hidden = true
     root.inert = true
     root.setAttribute('role', 'application')
-    root.style.setProperty('--wallpaper', `url("${base}os/wallpaper.jpg")`)
+    // Endereço completo: um caminho relativo dentro de uma variável CSS é resolvido a partir do arquivo
+    // .css (assets/ na versão publicada), e a imagem não seria encontrada.
+    root.style.setProperty('--wallpaper', `url("${new URL(`${base}os/wallpaper.jpg`, document.baseURI).href}")`)
     root.innerHTML = `
       <div class="os__screen">
         <ul class="os__icons">
